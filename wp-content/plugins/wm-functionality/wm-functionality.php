@@ -123,3 +123,5 @@ function add_term_image_to_api() {
 }
 add_filter( 'init', __NAMESPACE__ . '\add_term_image_to_api' );
 add_filter( 'rest_api_init', __NAMESPACE__ . '\add_term_image_to_api' );
+
+require_once WM_FUNCTIONALITY_PATH . 'inc/podcast-chapters.php';
