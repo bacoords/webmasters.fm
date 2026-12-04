@@ -1,0 +1,332 @@
+{
+  "15109": {
+    "slug": "ollie-ai-and-the-case-for-static-wordpress-ft-patrick-posner",
+    "guid": "9ef02494-7cb2-5c66-beed-e7d6971b2fb4",
+    "transcript": "2026/11/magic-episode-01.txt",
+    "duration": "45:51",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/15109/ollie-ai-and-the-case-for-static-wordpress-ft-patrick-posner.mp3"
+  },
+  "15067": {
+    "slug": "why-css-tricks-succeeds-on-wordpress-ft-geoff-graham",
+    "guid": "48f18fdf-a20f-5f13-bfce-ff6956e1742a",
+    "transcript": "2026/11/geoff-brian-full-episode.txt",
+    "duration": "55:29",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/15067/why-css-tricks-succeeds-on-wordpress-ft-geoff-graham.mp3"
+  },
+  "14932": {
+    "slug": "building-wordpress-with-ai-agents-ft-ian-svoboda",
+    "guid": "fb17ecb1-6820-5095-9966-b5a0be7a0b92",
+    "transcript": "2026/11/episode-31-ian-svoboda-transcript.txt",
+    "duration": "45:23",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14932/building-wordpress-with-ai-agents-ft-ian-svoboda.mp3"
+  },
+  "14804": {
+    "slug": "building-a-woocommerce-agency-in-the-ai-era-ft-jonny-martin",
+    "guid": "7ec1298d-c306-5145-b53c-2a6372ea2169",
+    "transcript": "2026/10/episode-30-jonny-martin-transcript.txt",
+    "duration": "35:13",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14804/building-a-woocommerce-agency-in-the-ai-era-ft-jonny-martin.mp3"
+  },
+  "14706": {
+    "slug": "building-show-fm-podcasting-ai-and-open-rss-ft-nathan-wrigley-and-dan-maby",
+    "guid": "3a7c8796-b4b0-5bfa-9d02-2adc17727e01",
+    "transcript": "2026/10/episode-29-nathan-wrigley-dan-maby-transcript.txt",
+    "duration": "36:13",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14706/building-show-fm-podcasting-ai-and-open-rss-ft-nathan-wrigley-and-dan-maby.mp3"
+  },
+  "14567": {
+    "slug": "modern-wordpress-theme-development-with-wp-rig-ft-rob-ruiz",
+    "guid": "873b0333-278e-59bf-b418-ae18ae7b8943",
+    "transcript": "2026/09/brian-rob.txt",
+    "duration": "46:28",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14567/modern-wordpress-theme-development-with-wp-rig-ft-rob-ruiz.mp3"
+  },
+  "14347": {
+    "slug": "wordpress-and-woo-themes-with-ollie-and-ai-mcp-ft-mike-mcalister",
+    "guid": "b6a34630-a2cc-5700-91d3-5942ed4c2ade",
+    "transcript": "2026/07/mike-brian.txt",
+    "duration": "40:38",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14347/wordpress-and-woo-themes-with-ollie-and-ai-mcp-ft-mike-mcalister.mp3"
+  },
+  "14232": {
+    "slug": "fostering-healthy-conversations-around-contribution-ft-nik-mclaughlin",
+    "guid": "4e442002-eaea-5b2f-9e58-a1b3c9684d93",
+    "transcript": "2026/03/brian-coordss-studio_nik-brian-mar-26-2026-001.txt",
+    "duration": "54:04",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14232/fostering-healthy-conversations-around-contribution-ft-nik-mclaughlin.mp3"
+  },
+  "14201": {
+    "slug": "vibe-coding-for-100k-users-wordpresss-ai-roadmap-ft-matt-medeiros",
+    "guid": "0f52296c-c741-5eec-86d5-27707165631b",
+    "transcript": "2026/03/brian-coordss-studio_matt-brian-mar-03-2026-001.txt",
+    "duration": "35:43",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14201/vibe-coding-for-100k-users-wordpresss-ai-roadmap-ft-matt-medeiros.mp3"
+  },
+  "14133": {
+    "slug": "whats-possible-with-woocommerce-mcp-w-nik-mclaughlin",
+    "guid": "9224e7d5-96be-5676-bf70-3a1e78f63a77",
+    "transcript": "2026/01/brian-coordss-studio_nik-brian-magic-episode-jan-16-2026.txt",
+    "duration": "42:25",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14133/whats-possible-with-woocommerce-mcp-w-nik-mclaughlin.mp3"
+  },
+  "14111": {
+    "slug": "checkout-summit-a-conference-for-woocommerce-devs-ft-rodolfo-melogli",
+    "guid": "2b16c143-4a68-5743-a871-62f0a7462bd1",
+    "transcript": "2026/01/brian-coordss-studio_rodolfo-brian-magic-episode-jan-12-2026.txt",
+    "duration": "25:38",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/14111/checkout-summit-a-conference-for-woocommerce-devs-ft-rodolfo-melogli.mp3"
+  },
+  "684": {
+    "slug": "optimizing-woo-checkout-for-black-friday-ft-ian-misner",
+    "guid": "c342f2c4-d51f-5cec-99a8-0f9a3f19b8a3",
+    "transcript": "2025/10/brian-coordss-studio_ian-misner-episode.txt",
+    "duration": "34:32",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/684/optimizing-woo-checkout-for-black-friday-ft-ian-misner.mp3"
+  },
+  "637": {
+    "slug": "wordpress-studio-gets-good-for-local-development-ft-nick-diego",
+    "guid": "8a5c9da5-b329-5bc8-af26-4afe553e1e57",
+    "transcript": "2025/10/brian-coordss-studio_copy-of-brian-nick-studio-magic-episode-oct-7-2025.txt",
+    "duration": "29:49",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/637/wordpress-studio-gets-good-for-local-development-ft-nick-diego.mp3"
+  },
+  "559": {
+    "slug": "how-to-think-about-ai-and-wordpress-live-at-wcus25",
+    "guid": "https://webmasters.fm/?p=559",
+    "transcript": "",
+    "duration": "51:11",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/559/how-to-think-about-ai-and-wordpress-live-at-wcus25.mp3"
+  },
+  "438": {
+    "slug": "are-wordpress-themes-dead-best-ai-workflows-ft-matt-medeiros",
+    "guid": "https://webmasters.fm/?p=438",
+    "transcript": "2025/07/brian-coordss-studio_matt-medeiros-2-magic-episode-jul-16-2025.txt",
+    "duration": "01:01:54",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/438/are-wordpress-themes-dead-best-ai-workflows-ft-matt-medeiros.mp3"
+  },
+  "423": {
+    "slug": "free-wordpress-dev-courses-and-the-future-of-ollie-ft-mike-mcalister",
+    "guid": "https://webmasters.fm/?p=423",
+    "transcript": "2025/06/brian-coordss-studio_copy-of-brian-mike-ollie-c-magic-episode-jun-17-2025.txt",
+    "duration": "47:10",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/423/free-wordpress-dev-courses-and-the-future-of-ollie-ft-mike-mcalister.mp3"
+  },
+  "411": {
+    "slug": "the-path-to-success-as-a-youtube-creator",
+    "guid": "https://webmasters.fm/?p=411",
+    "transcript": "2025/05/brian-coordss-studio_copy-of-brian-christian-full-episode-may-31-2025.txt",
+    "duration": "34:45",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/411/the-path-to-success-as-a-youtube-creator.mp3"
+  },
+  "392": {
+    "slug": "understanding-the-woocommerce-customers-and-community-ft-katie-keith",
+    "guid": "https://webmasters.fm/?p=392",
+    "transcript": "2025/03/brian-coordss-studio_copy-of-katie-brian-full-episode-mar-30-2025.txt",
+    "duration": "27:53",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/392/understanding-the-woocommerce-customers-and-community-ft-katie-keith.mp3"
+  },
+  "376": {
+    "slug": "wordpress-developer-vibe-codes-a-laravel-app-with-claude-ai-ft-jonathan-jernigan",
+    "guid": "https://webmasters.fm/?p=376",
+    "transcript": "2025/03/brian-coordss-studio_copy-of-jonathan-brian-tak-full-episode-mar-11-2025.txt",
+    "duration": "35:03",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/376/wordpress-developer-vibe-codes-a-laravel-app-with-claude-ai-ft-jonathan-jernigan.mp3"
+  },
+  "367": {
+    "slug": "exploring-cms-options-beyond-wordpress-ft-maciek-palmowski",
+    "guid": "https://webmasters.fm/?p=367",
+    "transcript": "2025/02/brian-coordss-studio_copy-of-maciek-brian-full-episode-feb-12-2025.txt",
+    "duration": "46:02",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/367/exploring-cms-options-beyond-wordpress-ft-maciek-palmowski.mp3"
+  },
+  "354": {
+    "slug": "adding-automation-and-ai-skills-to-your-wordpress-toolkit-ft-brendan-oconnell",
+    "guid": "https://webmasters.fm/?p=354",
+    "transcript": "2025/02/brian-coordss-studio_copy-of-brendan-brian-full-episode-feb-8-2025.txt",
+    "duration": "27:26",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/354/adding-automation-and-ai-skills-to-your-wordpress-toolkit-ft-brendan-oconnell.mp3"
+  },
+  "345": {
+    "slug": "building-etch-why-does-wordpress-need-another-page-builder-ft-kevin-geary",
+    "guid": "https://webmasters.fm/?p=345",
+    "transcript": "2025/02/brian-coordss-studio_kevin-brian-full-episode-feb-1-2025.txt",
+    "duration": "34:03",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/345/building-etch-why-does-wordpress-need-another-page-builder-ft-kevin-geary.mp3"
+  },
+  "320": {
+    "slug": "new-accessibility-regulations-coming-for-wordpress-ai-ft-gen-herres",
+    "guid": "https://webmasters.fm/?p=320",
+    "transcript": "2025/01/brian-coordss-studio_copy-of-gen-brian-full-episode-jan-22-2025.txt",
+    "duration": "31:14",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/320/new-accessibility-regulations-coming-for-wordpress-ai-ft-gen-herres.mp3"
+  },
+  "337": {
+    "slug": "are-matts-ai-skills-making-wordpress-developers-obsolete-ft-matt-medeiros",
+    "guid": "https://webmasters.fm/?p=337",
+    "transcript": "2025/01/brian-coordss-studio_matt-brian.txt",
+    "duration": "01:01:44",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/337/are-matts-ai-skills-making-wordpress-developers-obsolete-ft-matt-medeiros.mp3"
+  },
+  "305": {
+    "slug": "how-generateblocks-adds-modern-design-tools-to-gutenberg",
+    "guid": "https://webmasters.fm/?p=305",
+    "transcript": "2025/01/brian-coordss-studio_copy-of-ian-interview-full-episode-jan-17-2025.txt",
+    "duration": "31:17",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/305/how-generateblocks-adds-modern-design-tools-to-gutenberg.mp3"
+  },
+  "293": {
+    "slug": "an-ai-crash-course-for-wordpress-users-and-developers-ft-keanan-koppenhaver",
+    "guid": "https://webmasters.fm/?p=293",
+    "transcript": "2025/01/brian-coordss-studio_copy-of-keanan-koppenhaver-interview.txt",
+    "duration": "29:27",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/293/an-ai-crash-course-for-wordpress-users-and-developers-ft-keanan-koppenhaver.mp3"
+  },
+  "279": {
+    "slug": "agency-workflows-for-building-with-full-site-editing-ft-amor-kumar",
+    "guid": "https://webmasters.fm/?p=279",
+    "transcript": "2025/01/brian-coordss-studio_copy-of-amor-final-edit.txt",
+    "duration": "43:02",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/279/agency-workflows-for-building-with-full-site-editing-ft-amor-kumar.mp3"
+  },
+  "264": {
+    "slug": "another-post-about-what-wordpress-core-should-be-doing",
+    "guid": "https://webmasters.fm/?p=264",
+    "transcript": "2024/12/brian-coordss-studio_copy-of-brian-dec-20-2024-001.txt",
+    "duration": "15:23",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/264/another-post-about-what-wordpress-core-should-be-doing.mp3"
+  },
+  "253": {
+    "slug": "google-performance-ai-services-for-wordpress-ft-felix-arntz",
+    "guid": "https://webmasters.fm/?p=253",
+    "transcript": "2024/12/brian-coordss-studio_copy-of-felix-brian-dec-16-2024-001.txt",
+    "duration": "45:11",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/253/google-performance-ai-services-for-wordpress-ft-felix-arntz.mp3"
+  },
+  "217": {
+    "slug": "building-a-block-theme-for-1-million-users-ft-jessica-lyschik",
+    "guid": "https://webmasters.fm/?p=217",
+    "transcript": "2024/12/brian-coordss-studio_copy-of-jessica-brian-nov-16-2024-003.txt",
+    "duration": "39:44",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/217/building-a-block-theme-for-1-million-users-ft-jessica-lyschik.mp3"
+  },
+  "202": {
+    "slug": "building-a-wordpress-media-brand-with-matt-medeiros",
+    "guid": "https://webmasters.fm/?p=202",
+    "transcript": "2024/12/brian-coordss-studio_copy-of-matt-brian-dec-6-2024-001.txt",
+    "duration": "43:11",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/202/building-a-wordpress-media-brand-with-matt-medeiros.mp3"
+  },
+  "125": {
+    "slug": "gutenberg-on-high-stakes-sites-and-core-roadmaps-with-fabian-kagy",
+    "guid": "https://webmasters.fm/?p=125",
+    "transcript": "2024/12/brian-coordss-studio_copy-of-fabian-brian-nov-22-2024-003.txt",
+    "duration": "39:55",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/125/gutenberg-on-high-stakes-sites-and-core-roadmaps-with-fabian-kagy.mp3"
+  },
+  "39": {
+    "slug": "full-site-editing-and-ollie-with-mike-mcalister",
+    "guid": "https://webmasters.fm/?p=39",
+    "transcript": "",
+    "duration": "38:08",
+    "explicit": "false",
+    "blocked": "no",
+    "author": "Brian Coords",
+    "enclosure_path": "/podcast-download/39/full-site-editing-and-ollie-with-mike-mcalister.mp3"
+  }
+}
