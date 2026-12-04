@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Webmasters Podcast Migration
  * Description: Preserves the Webmasters back catalog's podcast identity and assets while Jetpack supplies the feed and player.
- * Version: 1.4.0
+ * Version: 1.4.1
  * License: GPL-2.0-or-later
  */
 namespace Webmasters\FeedCovers;
@@ -218,6 +218,18 @@ function podcast_feed_description( $excerpt ) {
 	return '' !== $notes ? str_replace( ']]>', ']]&gt;', $notes ) : $excerpt;
 }
 add_filter( 'the_excerpt_rss', __NAMESPACE__ . '\\podcast_feed_description', 1000 );
+
+/** Some podcast apps prefer content:encoded over the item description. */
+function podcast_feed_content( $content, $feed_type ) {
+	if ( 'rss2' !== $feed_type || ! is_category( CATEGORY ) || ! podcast_post( get_post() ) ) {
+		return $content;
+	}
+
+	// Pass the excerpt as the fallback, never the full website post.
+	$excerpt = str_replace( ']]>', ']]&gt;', wp_kses_post( (string) get_the_excerpt() ) );
+	return podcast_feed_description( $excerpt );
+}
+add_filter( 'the_content_feed', __NAMESPACE__ . '\\podcast_feed_content', PHP_INT_MAX, 2 );
 
 /**
  * Use Media Library metadata, not the enclosure URL's HTTP response size.
