@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Webmasters Podcast Migration
  * Description: Preserves the Webmasters back catalog's podcast identity and assets while Jetpack supplies the feed and player.
- * Version: 1.3.0
+ * Version: 1.3.1
  * License: GPL-2.0-or-later
  */
 namespace Webmasters\FeedCovers;
@@ -321,7 +321,7 @@ add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		if ( is_singular( 'post' ) ) {
-			wp_enqueue_style( 'webmasters-dark-podcast-player', plugins_url( 'player.css', __FILE__ ), array(), '1.2.1' );
+			wp_enqueue_style( 'webmasters-dark-podcast-player', plugins_url( 'player.css', __FILE__ ), array(), '1.3.1' );
 		}
 	}
 );
