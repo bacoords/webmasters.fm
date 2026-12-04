@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Webmasters Podcast Migration
  * Description: Preserves the Webmasters back catalog's podcast identity and assets while Jetpack supplies the feed and player.
- * Version: 1.3.1
+ * Version: 1.4.0
  * License: GPL-2.0-or-later
  */
 namespace Webmasters\FeedCovers;
@@ -179,6 +179,74 @@ function xml_text( $tag, $value ) {
 		echo '<' . $tag . '>' . esc_xml( (string) $value ) . '</' . $tag . ">\n";
 	}
 }
+
+
+/**
+ * RSS show notes are the copy above the More marker, or the text blocks
+ * before the transcript on older posts. Never embed players or transcripts
+ * in the item description, and leave the editor's excerpt unchanged.
+ */
+function collect_show_notes( $blocks, &$stop ) {
+	$html = '';
+	foreach ( $blocks as $block ) {
+		$name = $block['blockName'] ?? '';
+		if ( 'core/more' === $name ||
+			( 'core/heading' === $name && preg_match( '/\btranscript\b/i', wp_strip_all_tags( $block['innerHTML'] ) ) ) ) {
+			$stop = true;
+			break;
+		}
+		if ( in_array( $name, array( 'core/group', 'core/columns', 'core/column' ), true ) ) {
+			$html .= collect_show_notes( $block['innerBlocks'] ?? array(), $stop );
+			if ( $stop ) {
+				break;
+			}
+		} elseif ( in_array( $name, array( 'core/paragraph', 'core/heading', 'core/list', 'core/quote', 'core/pullquote', 'core/preformatted', 'core/code' ), true ) ) {
+			$html .= render_block( $block ) . "\n";
+		}
+	}
+	return $html;
+}
+
+function podcast_feed_description( $excerpt ) {
+	$post = get_post();
+	if ( ! is_feed( 'rss2' ) || ! is_category( CATEGORY ) || ! podcast_post( $post ) ) {
+		return $excerpt;
+	}
+	$stop = false;
+	$notes = trim( wp_kses_post( collect_show_notes( parse_blocks( $post->post_content ), $stop ) ) );
+	// Core writes the description inside a CDATA section.
+	return '' !== $notes ? str_replace( ']]>', ']]&gt;', $notes ) : $excerpt;
+}
+add_filter( 'the_excerpt_rss', __NAMESPACE__ . '\\podcast_feed_description', 1000 );
+
+/**
+ * Use Media Library metadata, not the enclosure URL's HTTP response size.
+ * Core may have recorded a privacy page's size when the episode was saved.
+ */
+function hosted_enclosure_size( $tag ) {
+	if ( ! is_feed( 'rss2' ) || ! is_category( CATEGORY ) || ! podcast_post( get_post() ) ||
+		! preg_match( '~^<enclosure\s+url="([^"]+)"[^>]*>~', $tag, $match ) ) {
+		return $tag;
+	}
+	$post = get_post();
+	$reader = array( \Automattic\Jetpack\Podcast\Feed\Episode_Block_Tags::class, 'get_block_attrs' );
+	$attrs = is_callable( $reader ) ? call_user_func( $reader, $post ) : array();
+	$media_id = absint( $attrs['mediaId'] ?? 0 );
+	if ( ! $media_id || 0 !== strpos( (string) get_post_mime_type( $media_id ), 'audio/' ) ) {
+		return $tag;
+	}
+	$url = html_entity_decode( $match[1], ENT_QUOTES, 'UTF-8' );
+	$tracking_path = sprintf( '~^/wpcom/v2/sites/[0-9]+/podcast-play/%d\.[a-z0-9]+$~i', $post->ID );
+	$is_tracking_url = 'public-api.wordpress.com' === wp_parse_url( $url, PHP_URL_HOST ) &&
+		preg_match( $tracking_path, wp_parse_url( $url, PHP_URL_PATH ) ?: '' );
+	if ( ! $is_tracking_url && wp_get_attachment_url( $media_id ) !== $url ) {
+		return $tag;
+	}
+	$metadata = wp_get_attachment_metadata( $media_id );
+	$bytes = is_array( $metadata ) ? absint( $metadata['filesize'] ?? 0 ) : 0;
+	return $bytes > 0 ? preg_replace( '/\blength="[0-9]+"/', 'length="' . $bytes . '"', $tag, 1 ) : $tag;
+}
+add_filter( 'rss_enclosure', __NAMESPACE__ . '\\hosted_enclosure_size', 99 );
 
 function wrap_jetpack_items() {
 	if ( ! is_feed( 'rss2' ) || ! is_category( CATEGORY ) ) {
