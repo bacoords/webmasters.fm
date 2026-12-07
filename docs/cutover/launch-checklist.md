@@ -10,4 +10,8 @@ This is preparation only. A production host change is a separate step.
 5. Verify the old individual MP3 redirects (the corresponding public Cloudflare objects should stay available), the chapter and transcript URLs, and the existing show in Apple Podcasts, Spotify, and Pocket Casts. Check playback, artwork and show-note links. Check any independently linked `/podcast-player/` embeds separately.
 6. Keep Pressable running until podcast apps have refreshed. If there are missing items, duplicate GUIDs, broken audio or unexpected app behavior, restore the captured Cloudflare origin settings. Existing Cloudflare audio stays available throughout.
 
+## Guest archives
+
+Deploy the updated WM Functionality plugin, then save Settings → Permalinks once so WordPress rebuilds the existing `/speaker/` routes. Check a guest archive, its episode links, and a guest image on an episode. The plugin reuses the historical `speaker` taxonomy and term image metadata; do not recreate or reassign terms if those rows are already present. If any are absent on the destination, compare with the source before restoring only the missing records. The podcast feed should be unchanged.
+
 [Legacy redirect rules](legacy-podcast-downloads.md) · [Migration plugin](../../wp-content/plugins/webmasters-feed-covers/README.md) · [One-time importer notes](../../tools/podcast-migration/README.md)
