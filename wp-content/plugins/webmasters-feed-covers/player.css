@@ -1,0 +1,44 @@
+body.single-post .wp-block-jetpack-podcast-episode,
+body.single-post .wm-podcast-template-player {
+	/* The theme's main token can be dark, even on this dark player. */
+	--wm-podcast-player-foreground: #f2f2f2;
+}
+body.single-post .wp-block-jetpack-podcast-episode .jetpack-podcast-episode,
+body.single-post .wm-podcast-template-player > audio {
+	color-scheme: dark;
+	background: var(--wp--preset--color--base, #1a2126);
+	color: var(--wm-podcast-player-foreground);
+	border: 1px solid var(--wp--preset--color--tertiary, #373f45);
+	border-radius: 10px;
+}
+body.single-post .wp-block-jetpack-podcast-episode .jetpack-podcast-episode__byline,
+body.single-post .wp-block-jetpack-podcast-episode .jetpack-podcast-episode__meta-line,
+body.single-post .wp-block-jetpack-podcast-episode .jetpack-podcast-episode__date,
+body.single-post .wp-block-jetpack-podcast-episode .jetpack-podcast-episode__duration {
+	color: var(--wm-podcast-player-foreground);
+}
+body.single-post .wp-block-jetpack-podcast-episode .jetpack-podcast-episode a {
+	color: var(--wp--preset--color--primary, #33ff33);
+}
+body.single-post .wp-block-jetpack-podcast-episode .jetpack-podcast-episode a:focus-visible,
+body.single-post .wm-podcast-template-player audio:focus-visible {
+	outline: 2px solid var(--wp--preset--color--primary, #33ff33);
+	outline-offset: 4px;
+}
+body.single-post .wm-podcast-template-player .jetpack-podcast-episode__summary,
+body.single-post .wm-podcast-template-player .jetpack-podcast-episode__description {
+	display: none;
+}
+body.single-post .wm-podcast-template-player .jetpack-podcast-episode__poster {
+	inline-size: clamp(90px, 20%, 144px);
+}
+body.single-post .wm-podcast-template-player > audio,
+body.single-post .wm-podcast-template-player .jetpack-podcast-episode__body {
+	color-scheme: dark;
+	width: 100%;
+}
+@media (max-width: 600px) {
+	body.single-post .wm-podcast-template-player .jetpack-podcast-episode__poster {
+		inline-size: 100px;
+	}
+}

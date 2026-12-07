@@ -1,0 +1,217 @@
+<?php
+/**
+ * Plugin Name: Webmasters Audio Rehearsal Tool
+ * Description: One-time, admin-only import of the Webmasters archive on its private rehearsal.
+ * Version: 0.1.1
+ * License: GPL-2.0-or-later
+ */
+namespace Webmasters\AudioRehearsal;
+
+defined( 'ABSPATH' ) || exit;
+
+const HOST = '__PRIVATE_REHEARSAL_HOST__';
+
+function available() {
+	return HOST === wp_parse_url( home_url(), PHP_URL_HOST ) &&
+		'-1' === (string) get_option( 'blog_public' ) &&
+		current_user_can( 'manage_options' ) &&
+		current_user_can( 'upload_files' );
+}
+
+function sources() {
+	$json = <<<'JSON'
+[{"id":15109,"src":"https://media.webmasters.fm/episode-33-patrick-posner.mp3","bytes":66013562},{"id":15067,"src":"https://media.webmasters.fm/episode-32-geoff-graham.mp3","bytes":79895240},{"id":14932,"src":"https://media.webmasters.fm/episode-31-ian-svoboda.mp3","bytes":65347753},{"id":14804,"src":"https://media.webmasters.fm/episode-30-jonny-martin.mp3","bytes":50707479},{"id":14706,"src":"https://media.webmasters.fm/episode-29-nathan-wrigley-dan-maby.mp3","bytes":52155080},{"id":14567,"src":"https://media.webmasters.fm/episode-28-rob-ruiz.mp3","bytes":66920742},{"id":14347,"src":"https://media.webmasters.fm/episode-27-mike-mcalister.mp3","bytes":19504501},{"id":14232,"src":"https://media.webmasters.fm/episode-26-nik-mclaughlin.mp3","bytes":25949222},{"id":14201,"src":"https://media.webmasters.fm/episode-25-matt-medeiros.mp3","bytes":17145121},{"id":14133,"src":"https://media.webmasters.fm/episode-24-nik-mclaughlin.mp3","bytes":20362153},{"id":14111,"src":"https://media.webmasters.fm/episode-23-rodolfo-melogli.mp3","bytes":12306199},{"id":684,"src":"https://media.webmasters.fm/episode-22-ian-misner.mp3","bytes":16574189},{"id":637,"src":"https://media.webmasters.fm/episode-21-nick-diego.mp3","bytes":14315538},{"id":559,"src":"https://media.webmasters.fm/episode-20-wcus-panel.mp3","bytes":24573510},{"id":438,"src":"https://media.webmasters.fm/episode-19-matt-medeiros.mp3","bytes":29712527},{"id":423,"src":"https://media.webmasters.fm/episode-18-mike-mcalister.mp3","bytes":22647554},{"id":411,"src":"https://media.webmasters.fm/episode-17-christian-taylor.mp3","bytes":16686620},{"id":392,"src":"https://media.webmasters.fm/episode-16-katie-keith.mp3","bytes":13384951},{"id":376,"src":"https://media.webmasters.fm/episode-15-jonathan-jernigan.mp3","bytes":16823293},{"id":367,"src":"https://media.webmasters.fm/episode-14-maciek-palmowski.mp3","bytes":22100445},{"id":354,"src":"https://media.webmasters.fm/episode-13-brendan-o-connell.mp3","bytes":13164269},{"id":345,"src":"https://media.webmasters.fm/episode-12-kevin-geary.mp3","bytes":16341595},{"id":320,"src":"https://media.webmasters.fm/episode-10-gen-herres.mp3","bytes":15362943},{"id":337,"src":"https://media.webmasters.fm/episode-11-matt-medeiros.mp3","bytes":29628517},{"id":305,"src":"https://media.webmasters.fm/episode-9-ian-svoboda.mp3","bytes":15019799},{"id":293,"src":"https://media.webmasters.fm/episode-8-keanan-koppenhaver.mp3","bytes":14133934},{"id":279,"src":"https://media.webmasters.fm/episode-7-amor-kumar.mp3","bytes":20658486},{"id":264,"src":"https://media.webmasters.fm/episode-6-another-post-on-core.mp3","bytes":7387446},{"id":253,"src":"https://media.webmasters.fm/episode-5-feilx-arntz.mp3","bytes":21687920},{"id":217,"src":"https://media.webmasters.fm/episode-4-jessica-lyschik.mp3","bytes":19074212},{"id":202,"src":"https://media.webmasters.fm/episode-3-matt-medeiros.mp3","bytes":20725778},{"id":125,"src":"https://media.webmasters.fm/episode-2-fabian-kaegy.mp3","bytes":19162819},{"id":39,"src":"https://media.webmasters.fm/episode-1-mike-mcalister.mp3","bytes":18305585}]
+JSON;
+	return array_column( json_decode( $json, true ), null, 'id' );
+}
+
+function screen() {
+	if ( ! available() ) {
+		wp_die( 'Only available to an administrator on the private rehearsal.' );
+	}
+	$data = array( 'ids' => array_keys( sources() ), 'nonce' => wp_create_nonce( 'wm_audio_rehearsal' ) );
+	echo '<div class="wrap"><h1>Webmasters audio rehearsal</h1><p>Copy and attach published podcast audio on this private rehearsal only.</p><button id="wm-audio-start" type="button" class="button button-primary">Import archive</button><pre id="wm-audio-result" aria-live="polite">Ready.</pre></div>';
+	echo '<script>window.wmAudioRehearsal = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';</script>';
+	?>
+	<script>
+	( () => {
+		const setup = window.wmAudioRehearsal;
+		const output = document.getElementById( 'wm-audio-result' );
+		const button = document.getElementById( 'wm-audio-start' );
+		button.addEventListener( 'click', async () => {
+			button.disabled = true;
+			let ok = 0;
+			let failed = 0;
+			const lines = [];
+			const remaining = setup.ids.slice();
+			const status = () => { output.textContent = 'Done ' + ok + ', failed ' + failed + ', total ' + setup.ids.length + '\n' + lines.join( '\n' ); };
+			const worker = async () => {
+				while ( remaining.length ) {
+					const id = remaining.shift();
+					try {
+						const response = await fetch( ajaxurl, {
+							method: 'POST',
+							body: new URLSearchParams( { action: 'wm_audio_rehearsal', id, nonce: setup.nonce } ),
+							credentials: 'same-origin',
+						} );
+						const result = await response.json();
+						if ( ! response.ok || ! result.success ) {
+							throw new Error( result.data?.message || 'HTTP ' + response.status );
+						}
+						lines.push( id + ' → ' + result.data.media + ' (' + result.data.bytes + ' bytes)' );
+						++ok;
+					} catch ( error ) {
+						lines.push( id + ': ' + error.message );
+						++failed;
+					}
+					status();
+				}
+			};
+			status();
+			await Promise.all( [ worker(), worker(), worker(), worker() ] );
+			button.disabled = false;
+		} );
+	} )();
+	</script>
+	<?php
+}
+
+add_action( 'admin_menu', static function () {
+	if ( available() ) {
+		add_management_page( 'Webmasters audio rehearsal', 'Webmasters audio rehearsal', 'manage_options', 'wm-audio-rehearsal', __NAMESPACE__ . '\\screen' );
+	}
+} );
+
+function migrate_episode( $id, $src, $expected ) {
+	$post = get_post( $id );
+	if ( ! $post instanceof \WP_Post || 'post' !== $post->post_type || 'publish' !== $post->post_status ||
+		! has_category( 'episodes', $post ) || ! current_user_can( 'edit_post', $id ) ) {
+		return new \WP_Error( 'unexpected_post', 'Expected a published podcast episode.' );
+	}
+	if ( $expected < 10000 || 'https' !== wp_parse_url( $src, PHP_URL_SCHEME ) ||
+		'media.webmasters.fm' !== wp_parse_url( $src, PHP_URL_HOST ) ||
+		! preg_match( '~^/[a-z0-9._-]+\.mp3$~Di', wp_parse_url( $src, PHP_URL_PATH ) ?? '' ) ) {
+		return new \WP_Error( 'unexpected_media', 'Legacy audio metadata did not match the archive manifest.' );
+	}
+	if ( ! preg_match( '~<!-- wp:jetpack/podcast-episode (\{[^\r\n]*\}) -->.*?<!-- /wp:jetpack/podcast-episode -->~s', $post->post_content, $section, PREG_OFFSET_CAPTURE ) ) {
+		return new \WP_Error( 'missing_block', 'No Jetpack episode block in the post.' );
+	}
+	$old = $section[0][0];
+	$attrs = json_decode( $section[1][0], true );
+	if ( ! is_array( $attrs ) || ! isset( $attrs['mediaUrl'] ) ) {
+		return new \WP_Error( 'invalid_block', 'Could not read the episode block.' );
+	}
+	$existing = absint( $attrs['mediaId'] ?? 0 );
+	if ( $existing ) {
+		$meta = wp_get_attachment_metadata( $existing );
+		if ( ! is_array( $meta ) || $expected !== absint( $meta['filesize'] ?? 0 ) ||
+			$attrs['mediaUrl'] !== wp_get_attachment_url( $existing ) ) {
+			return new \WP_Error( 'different_audio', 'Episode already has another attachment. It was left unchanged.' );
+		}
+		// Repair the cached size for a previously imported, verified file too.
+		update_post_meta( $id, 'enclosure', $attrs['mediaUrl'] . "\n" . $expected . "\naudio/mpeg\n" );
+		return array( 'media' => $existing, 'bytes' => $expected, 'already' => true );
+	}
+	if ( $attrs['mediaUrl'] !== $src ) {
+		return new \WP_Error( 'different_audio', 'Episode audio source has changed. It was left unchanged.' );
+	}
+
+	$matches = get_posts( array(
+		'post_type' => 'attachment',
+		'post_status' => 'inherit',
+		'post_parent' => $id,
+		'meta_key' => '_wm_audio_rehearsal_source',
+		'meta_value' => $src,
+		'fields' => 'ids',
+		'posts_per_page' => 1,
+	) );
+	$media = $matches ? (int) $matches[0] : 0;
+	if ( ! $media ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$tmp = wp_tempnam( $src );
+		if ( ! $tmp ) {
+			return new \WP_Error( 'tempfile_failed', 'Could not allocate a temporary audio file.' );
+		}
+		try {
+			$request = wp_safe_remote_get( $src, array(
+				'timeout' => 50,
+				'redirection' => 0,
+				'stream' => true,
+				'filename' => $tmp,
+				'limit_response_size' => $expected + 1,
+			) );
+			if ( is_wp_error( $request ) ) {
+				return $request;
+			}
+			if ( 200 !== wp_remote_retrieve_response_code( $request ) || $expected !== filesize( $tmp ) ) {
+				return new \WP_Error( 'bad_download', 'Cloudflare did not return the expected full MP3.' );
+			}
+			$media = media_handle_sideload( array(
+				'name' => wp_basename( wp_parse_url( $src, PHP_URL_PATH ) ),
+				'tmp_name' => $tmp,
+			), $id );
+			if ( is_wp_error( $media ) ) {
+				return $media;
+			}
+			update_post_meta( $media, '_wm_audio_rehearsal_source', $src );
+		} finally {
+			if ( is_file( $tmp ) ) {
+				wp_delete_file( $tmp );
+			}
+		}
+	}
+	$meta = wp_get_attachment_metadata( $media );
+	$target = wp_get_attachment_url( $media );
+	if ( ! is_array( $meta ) || $expected !== absint( $meta['filesize'] ?? 0 ) ||
+		HOST !== wp_parse_url( $target, PHP_URL_HOST ) ) {
+		return new \WP_Error( 'attachment_mismatch', 'The uploaded file metadata did not match the original; the player was not changed.' );
+	}
+	$attrs['mediaId'] = $media;
+	$attrs['mediaUrl'] = $target;
+	// Match the static fallback produced by the standard block serializer.
+	$new = '<!-- wp:jetpack/podcast-episode ' . serialize_block_attributes( $attrs ) . " -->\n" .
+		'<a class="wp-block-jetpack-podcast-episode jetpack-podcast-episode__direct-link" href="' . esc_url( $target ) . '">' .
+		esc_html( $target ) . "</a>\n<!-- /wp:jetpack/podcast-episode -->";
+	$current = get_post( $id );
+	if ( $current->post_content !== $post->post_content ) {
+		return new \WP_Error( 'concurrent_edit', 'Post changed while importing. Rerun after reviewing the edit.' );
+	}
+	$saved = wp_update_post( wp_slash( array(
+		'ID' => $id,
+		'post_content' => substr_replace( $post->post_content, $new, $section[0][1], strlen( $old ) ),
+	) ), true );
+	if ( is_wp_error( $saved ) ) {
+		return $saved;
+	}
+	update_post_meta( $id, 'enclosure', $target . "\n" . $expected . "\naudio/mpeg\n" );
+	return array( 'media' => $media, 'bytes' => $expected );
+}
+
+add_action( 'wp_ajax_wm_audio_rehearsal', static function () {
+	if ( ! available() || ! check_ajax_referer( 'wm_audio_rehearsal', 'nonce', false ) ) {
+		wp_send_json_error( array( 'message' => 'Not authorized.' ), 403 );
+	}
+	$id = absint( $_POST['id'] ?? 0 );
+	$sources = sources();
+	if ( ! isset( $sources[ $id ] ) ) {
+		wp_send_json_error( array( 'message' => 'Episode not on the archive allowlist.' ), 400 );
+	}
+	$key = '_wm_audio_lock_' . $id;
+	if ( time() - (int) get_option( $key, 0 ) > 180 ) {
+		delete_option( $key );
+	}
+	if ( ! add_option( $key, time(), '', false ) ) {
+		wp_send_json_error( array( 'message' => 'Episode already running.' ), 409 );
+	}
+	try {
+		$result = migrate_episode( $id, $sources[ $id ]['src'], (int) $sources[ $id ]['bytes'] );
+	} finally {
+		delete_option( $key );
+	}
+	if ( is_wp_error( $result ) ) {
+		wp_send_json_error( array( 'message' => $result->get_error_message() ), 422 );
+	}
+	wp_send_json_success( $result );
+} );
