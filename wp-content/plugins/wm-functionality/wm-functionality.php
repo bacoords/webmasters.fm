@@ -45,45 +45,6 @@ add_filter( 'ssp_speakers_single_label', __NAMESPACE__ . '\ssp_speakers_single_l
 
 
 /**
- * Keep legacy guest terms available when Seriously Simple Podcasting is inactive.
- *
- * Reuse the taxonomy key and archive slug so existing post relationships,
- * term images, and the taxonomy-speaker template continue to work.
- */
-function register_guest_taxonomy() {
-	if ( taxonomy_exists( 'speaker' ) ) {
-		return;
-	}
-
-	register_taxonomy(
-		'speaker',
-		'post',
-		array(
-			'labels'            => array(
-				'name'          => 'Guests',
-				'singular_name' => 'Guest',
-				'search_items'  => 'Search Guests',
-				'all_items'     => 'All Guests',
-				'edit_item'     => 'Edit Guest',
-				'update_item'   => 'Update Guest',
-				'add_new_item'  => 'Add New Guest',
-				'new_item_name' => 'New Guest Name',
-				'not_found'     => 'No guests found.',
-			),
-			'public'            => true,
-			'hierarchical'      => true,
-			'show_in_rest'      => true,
-			'show_admin_column' => true,
-			'rewrite'           => array( 'slug' => 'speaker' ),
-		)
-	);
-}
-// Seriously Simple Speakers registers the taxonomy at priority 12, when available.
-add_action( 'init', __NAMESPACE__ . '\register_guest_taxonomy', 20 );
-
-
-
-/**
  * Enqueue the transcript-block CSS
  */
 function enqueue_transcript_block_css() {

@@ -12,6 +12,6 @@ This is preparation only. A production host change is a separate step.
 
 ## Guest archives
 
-Deploy the updated WM Functionality plugin, then save Settings → Permalinks once so WordPress rebuilds the existing `/speaker/` routes. Check a guest archive, its episode links, and a guest image on an episode. The plugin reuses the historical `speaker` taxonomy and term image metadata; do not recreate or reassign terms if those rows are already present. If any are absent on the destination, compare with the source before restoring only the missing records. The podcast feed should be unchanged.
+Install and activate the standalone Webmasters Guest Taxonomy plugin. Activation rebuilds the existing `/speaker/` routes once. Check guest archives, episode links, and guest images. The plugin reuses the historical `speaker` taxonomy and existing term image metadata; it does not create or reassign terms. The podcast RSS should be unchanged. This plugin is independent of the feed compatibility plugin and can be deployed separately.
 
 [Legacy redirect rules](legacy-podcast-downloads.md) · [Migration plugin](../../wp-content/plugins/webmasters-feed-covers/README.md) · [One-time importer notes](../../tools/podcast-migration/README.md)
